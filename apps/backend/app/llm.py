@@ -416,7 +416,7 @@ async def complete(
     prompt: str,
     system_prompt: str | None = None,
     config: LLMConfig | None = None,
-    max_tokens: int = 4096,
+    max_tokens: int = 8192,
     temperature: float = 0.7,
 ) -> str:
     """Make a completion request to the LLM."""
@@ -490,7 +490,7 @@ def _appears_truncated(data: dict) -> bool:
                 key,
             )
             return True
-
+    """
     # Check for missing critical sections
     required_top_level = ["personalInfo"]
     for key in required_top_level:
@@ -500,7 +500,7 @@ def _appears_truncated(data: dict) -> bool:
                 key,
             )
             return True
-
+    """
     return False
 
 
@@ -626,7 +626,7 @@ async def complete_json(
     prompt: str,
     system_prompt: str | None = None,
     config: LLMConfig | None = None,
-    max_tokens: int = 4096,
+    max_tokens: int = 8192,
     retries: int = 2,
 ) -> dict[str, Any]:
     """Make a completion request expecting JSON response.
